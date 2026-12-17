@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Player Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #cccccc;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #bbbbbb;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 9px 14px;
+            background-color: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d4777;
+        }
+
+        .update-button {
+            background-color: #e69500;
+            margin-right: 5px;
+        }
+
+        .remove-button {
+            background-color: #c62828;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #243b55;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f5f9;
+        }
+
+        #message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .summary {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #e8f0fe;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>DYNAMIC PLAYER MANAGEMENT</h1>
+
+        <h2>PLAYER DETAILS</h2>
+
+        <form id="playerForm">
+
+            <div class="form-group">
+                <label for="playerId">Player ID</label>
+                <input type="text" id="playerId"
+                       placeholder="Enter player ID">
+            </div>
+
+            <div class="form-group">
+                <label for="playerName">Player Name</label>
+                <input type="text" id="playerName"
+                       placeholder="Enter player name">
+            </div>
+
+            <div class="form-group">
+                <label for="playerAge">Age</label>
+                <input type="number" id="playerAge"
+                       placeholder="Enter age" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="playingPosition">Playing Position</label>
+                <select id="playingPosition">
+                    <option value="">Select Position</option>
+                    <option value="Batsman">Batsman</option>
+                    <option value="Bowler">Bowler</option>
+                    <option value="All-Rounder">All-Rounder</option>
+                    <option value="Wicket Keeper">Wicket Keeper</option>
+                    <option value="Forward">Forward</option>
+                    <option value="Defender">Defender</option>
+                    <option value="Goalkeeper">Goalkeeper</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jerseyNumber">Jersey Number</label>
+                <input type="number" id="jerseyNumber"
+                       placeholder="Enter jersey number" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="teamId">Team</label>
+                <select id="teamId">
+                    <option value="">Select Team</option>
+                    <option value="TM101">TM101 - Falcons</option>
+                    <option value="TM102">TM102 - Thunderbolts</option>
+                    <option value="TM103">TM103 - Warriors</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitButton">Add Player</button>
+
+        </form>
+
+        <div id="message"></div>
+
+        <div class="summary">
+            Total Players: <span id="totalPlayers">0</span>
+        </div>
+
+        <h2>REGISTERED PLAYERS</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Player ID</th>
+                    <th>Player Name</th>
+                    <th>Age</th>
+                    <th>Position</th>
+                    <th>Jersey Number</th>
+                    <th>Team ID</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="playerTableBody"></tbody>
+        </table>
+
+    </div>
+
+    <script src="activity-06-dynamic-player-management.js"></script>
+
+</body>
+</html>
