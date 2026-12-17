@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Sports Tournament Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #243b55;
+            border-bottom: 2px solid #dce3eb;
+            padding-bottom: 8px;
+        }
+
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #cccccc;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background-color: #e8f0fe;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .stat-card h3 {
+            margin: 0;
+            color: #243b55;
+        }
+
+        .stat-card p {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 12px 0 0;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #bbbbbb;
+            border-radius: 5px;
+        }
+
+        .tournament-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .tournament-card {
+            border: 1px solid #d4dce5;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #ffffff;
+        }
+
+        .tournament-card h3 {
+            color: #1769aa;
+        }
+
+        .open-status {
+            color: #155724;
+            background-color: #d4edda;
+            padding: 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .closed-status {
+            color: #721c24;
+            background-color: #f8d7da;
+            padding: 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        button:hover {
+            background-color: #0d4777;
+        }
+
+        .edit-button {
+            background-color: #e69500;
+        }
+
+        .remove-button {
+            background-color: #c62828;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #243b55;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f5f9;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 20px;
+            color: #777777;
+        }
+
+        @media (max-width: 800px) {
+            .tournament-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .controls {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .statistics,
+            .tournament-grid,
+            .controls,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SMART SPORTS TOURNAMENT MANAGEMENT SYSTEM</h1>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="section">
+
+        <h2>DASHBOARD STATISTICS</h2>
+
+        <div class="statistics">
+
+            <div class="stat-card">
+                <h3>Total Tournaments</h3>
+                <p id="totalTournaments">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Registered Teams</h3>
+                <p id="totalTeams">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Players</h3>
+                <p id="totalPlayers">0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOURNAMENT MANAGEMENT -->
+
+    <div class="section">
+
+        <h2>TOURNAMENT MANAGEMENT</h2>
+
+        <div class="controls">
+
+            <input type="text" id="searchTournament"
+                   placeholder="Search by tournament name or sport">
+
+            <select id="filterSport">
+                <option value="">All Sports</option>
+                <option value="Cricket">Cricket</option>
+                <option value="Football">Football</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Volleyball">Volleyball</option>
+            </select>
+
+            <select id="filterStatus">
+                <option value="">All Registration Status</option>
+                <option value="Open">Open</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+            <select id="sortTournament">
+                <option value="">Sort Tournaments</option>
+                <option value="fee">Registration Fee: Low to High</option>
+                <option value="slots">Available Slots: High to Low</option>
+            </select>
+
+        </div>
+
+        <div id="tournamentList" class="tournament-grid"></div>
+
+        <h3>ADD NEW TOURNAMENT</h3>
+
+        <form id="tournamentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="newTournamentId">Tournament ID</label>
+                    <input type="text" id="newTournamentId">
+                </div>
+
+                <div class="form-group">
+                    <label for="newTournamentName">Tournament Name</label>
+                    <input type="text" id="newTournamentName">
+                </div>
+
+                <div class="form-group">
+                    <label for="newSport">Sport Category</label>
+                    <select id="newSport">
+                        <option value="">Select Sport</option>
+                        <option value="Cricket">Cricket</option>
+                        <option value="Football">Football</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Volleyball">Volleyball</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="newVenue">Venue</label>
+                    <input type="text" id="newVenue">
+                </div>
+
+                <div class="form-group">
+                    <label for="newFee">Registration Fee</label>
+                    <input type="number" id="newFee" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="newCapacity">Maximum Team Capacity</label>
+                    <input type="number" id="newCapacity" min="1">
+                </div>
+
+            </div>
+
+            <button type="submit">Add Tournament</button>
+
+        </form>
+
+        <div id="tournamentMessage" class="message"></div>
+
+    </div>
+
+
+    <!-- TEAM REGISTRATION -->
+
+    <div class="section">
+
+        <h2>TEAM REGISTRATION</h2>
+
+        <form id="teamForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="teamName">Team Name</label>
+                    <input type="text" id="teamName">
+                </div>
+
+                <div class="form-group">
+                    <label for="teamSport">Sport Category</label>
+                    <select id="teamSport">
+                        <option value="">Select Sport</option>
+                        <option value="Cricket">Cricket</option>
+                        <option value="Football">Football</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Volleyball">Volleyball</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="captainName">Captain Name</label>
+                    <input type="text" id="captainName">
+                </div>
+
+                <div class="form-group">
+                    <label for="contactNumber">Contact Number</label>
+                    <input type="tel" id="contactNumber">
+                </div>
+
+                <div class="form-group">
+                    <label for="teamPlayerCount">Number of Players</label>
+                    <input type="number" id="teamPlayerCount" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="selectedTournament">Select Tournament</label>
+                    <select id="selectedTournament">
+                        <option value="">Select Tournament</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">Register Team</button>
+
+        </form>
+
+        <div id="teamMessage" class="message"></div>
+
+        <h3>REGISTERED TEAMS</h3>
+
+        <div id="registeredTeamList"></div>
+
+    </div>
+
+
+    <!-- PLAYER MANAGEMENT -->
+
+    <div class="section">
+
+        <h2>PLAYER MANAGEMENT</h2>
+
+        <form id="playerForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="playerId">Player ID</label>
+                    <input type="text" id="playerId">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+                    <input type="text" id="playerName">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerAge">Age</label>
+                    <input type="number" id="playerAge" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerPosition">Playing Position</label>
+                    <select id="playerPosition">
+                        <option value="">Select Position</option>
+                        <option value="Batsman">Batsman</option>
+                        <option value="Bowler">Bowler</option>
+                        <option value="All-Rounder">All-Rounder</option>
+                        <option value="Wicket Keeper">Wicket Keeper</option>
+                        <option value="Forward">Forward</option>
+                        <option value="Defender">Defender</option>
+                        <option value="Goalkeeper">Goalkeeper</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jerseyNumber">Jersey Number</label>
+                    <input type="number" id="jerseyNumber" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerTeam">Select Team</label>
+                    <select id="playerTeam">
+                        <option value="">Select Team</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" id="playerSubmitButton">Add Player</button>
+
+        </form>
+
+        <div id="playerMessage" class="message"></div>
+
+        <h3>REGISTERED PLAYERS</h3>
+
+        <div id="playerList"></div>
+
+    </div>
+
+</div>
+
+<script src="activity-07-integrated-sports-tournament-management-dashboard.js"></script>
+
+</body>
+</html>
