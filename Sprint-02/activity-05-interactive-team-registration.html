@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Team Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #cccccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #bbbbbb;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0d4777;
+        }
+
+        #message {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        #registrationList {
+            margin-top: 25px;
+        }
+
+        .registration-card {
+            background-color: #eef4fa;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>TEAM REGISTRATION FORM</h1>
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label for="teamName">Team Name</label>
+                <input type="text" id="teamName" placeholder="Enter team name">
+            </div>
+
+            <div class="form-group">
+                <label for="sportCategory">Sport Category</label>
+                <select id="sportCategory">
+                    <option value="">Select Sport</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Football">Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Volleyball">Volleyball</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="captainName">Captain Name</label>
+                <input type="text" id="captainName" placeholder="Enter captain name">
+            </div>
+
+            <div class="form-group">
+                <label for="contactNumber">Contact Number</label>
+                <input type="tel" id="contactNumber"
+                       placeholder="Enter 10-digit contact number">
+            </div>
+
+            <div class="form-group">
+                <label for="playerCount">Number of Players</label>
+                <input type="number" id="playerCount"
+                       placeholder="Enter number of players" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="tournamentId">Select Tournament</label>
+                <select id="tournamentId">
+                    <option value="">Select Tournament</option>
+                    <option value="T101">T101 - Inter College Cricket Championship</option>
+                    <option value="T102">T102 - University Football League</option>
+                    <option value="T103">T103 - State Level Basketball Tournament</option>
+                    <option value="T104">T104 - Inter College Volleyball Tournament</option>
+                </select>
+            </div>
+
+            <button type="submit">Register Team</button>
+
+        </form>
+
+        <div id="message"></div>
+
+        <div id="registrationList">
+            <h2>REGISTERED TEAMS</h2>
+            <p id="registrationCount">Total Registered Teams: 0</p>
+            <div id="teamList"></div>
+        </div>
+
+    </div>
+
+    <script src="activity-05-interactive-team-registration.js"></script>
+
+</body>
+</html>
