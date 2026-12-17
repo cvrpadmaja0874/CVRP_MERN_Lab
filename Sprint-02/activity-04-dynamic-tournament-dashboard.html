@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sports Tournament Management Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f8;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .dashboard-summary {
+            text-align: center;
+            font-size: 18px;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        .tournament-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .tournament-card {
+            background-color: white;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .registration-open {
+            border-left: 6px solid green;
+        }
+
+        .registration-closed {
+            border-left: 6px solid red;
+        }
+
+        .status-open {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-closed {
+            color: red;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px 3px;
+            cursor: pointer;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 25px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        form input, form select {
+            width: 100%;
+            padding: 9px;
+            margin: 7px 0 14px;
+            box-sizing: border-box;
+        }
+
+        #emptyMessage {
+            text-align: center;
+            color: #b00020;
+            font-weight: bold;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SMART SPORTS TOURNAMENT MANAGEMENT SYSTEM</h1>
+    <h2>DYNAMIC TOURNAMENT DASHBOARD</h2>
+
+    <div class="dashboard-summary">
+        Total Available Tournaments:
+        <span id="tournamentCount">0</span>
+    </div>
+
+    <h2>TOURNAMENT DETAILS</h2>
+
+    <p id="emptyMessage"></p>
+
+    <div id="tournamentContainer" class="tournament-container">
+    </div>
+
+    <h2>ADD NEW TOURNAMENT</h2>
+
+    <form id="tournamentForm">
+
+        <label for="tournamentId">Tournament ID</label>
+        <input type="text" id="tournamentId" required>
+
+        <label for="tournamentName">Tournament Name</label>
+        <input type="text" id="tournamentName" required>
+
+        <label for="sportCategory">Sport Category</label>
+        <select id="sportCategory" required>
+            <option value="">Select Sport</option>
+            <option value="Cricket">Cricket</option>
+            <option value="Football">Football</option>
+            <option value="Basketball">Basketball</option>
+            <option value="Volleyball">Volleyball</option>
+            <option value="Badminton">Badminton</option>
+            <option value="Hockey">Hockey</option>
+        </select>
+
+        <label for="venue">Venue</label>
+        <input type="text" id="venue" required>
+
+        <label for="registrationFee">Registration Fee</label>
+        <input type="number" id="registrationFee" min="1" required>
+
+        <label for="startDate">Start Date</label>
+        <input type="date" id="startDate" required>
+
+        <label for="maxTeamCapacity">Maximum Team Capacity</label>
+        <input type="number" id="maxTeamCapacity" min="1" required>
+
+        <label for="registrationOpen">Registration Status</label>
+        <select id="registrationOpen" required>
+            <option value="true">Open</option>
+            <option value="false">Closed</option>
+        </select>
+
+        <button type="submit">Add Tournament</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script src="activity-04-dynamic-tournament-dashboard.js"></script>
+
+</body>
+</html>
